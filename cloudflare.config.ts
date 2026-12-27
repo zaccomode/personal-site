@@ -6,10 +6,9 @@ const config = defineConfig({
   worker: {
     name: "personal-site",
     compatibilityDate: "2026-12-01",
-    // The trial address. The live hostnames still belong to the old Cloudflare
-    // Pages project: see "Going live" in the README before adding them.
-    workersDev: true,
-    // domains: ["www.isaacshea.com", "isaacshea.com"],
+    // The bare domain redirects to www: see src/hooks.server.ts.
+    domains: ["www.isaacshea.com", "isaacshea.com"],
+    workersDev: false,
     observability: { enabled: true },
     env: {
       // Writing and projects. The scripts read the same ID.
