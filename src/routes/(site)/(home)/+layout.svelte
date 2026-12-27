@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onNavigate } from "$app/navigation";
   import { page } from "$app/state";
   import { Mail } from "@lucide/svelte";
   import IconBrandGithub from "@tabler/icons-svelte-runes/icons/brand-github";
@@ -24,20 +25,27 @@
     { label: "Minor Projects", href: "/minor-projects" },
     { label: "Writing", href: "/writing" },
   ];
+
+  // On arrival the cards follow the five layers above them. Switching tabs
+  // replaces only the cards, so then they start straight away.
+  let cardsStart = $state(5);
+  onNavigate(() => {
+    cardsStart = 0;
+  });
 </script>
 
 <header>
   <enhanced:img
-    class="avatar"
+    class="avatar layer"
     src="#lib/assets/avatar.png?w=300;200;100"
     sizes="100px"
     alt="Isaac Shea"
     fetchpriority="high"
   />
   <div class="intro">
-    <h1 class="serif-title">Hi! I’m Isaac Shea</h1>
-    <Text>{DESCRIPTION}</Text>
-    <div class="socials">
+    <h1 class="serif-title layer" style="--layer: 1">Hi! I’m Isaac Shea</h1>
+    <Text class="layer" style="--layer: 2">{DESCRIPTION}</Text>
+    <div class="socials layer" style="--layer: 3">
       {#each socials as { label, href, icon } (href)}
         <IconButton {icon} {label} {href} rel="me" />
       {/each}
@@ -46,7 +54,7 @@
 </header>
 
 <main>
-  <nav aria-label="Work">
+  <nav class="layer" style="--layer: 4" aria-label="Work">
     {#each tabs as { label, href } (href)}
       <!-- Switching tabs keeps the scroll position. -->
       <a
@@ -58,10 +66,10 @@
       </a>
     {/each}
   </nav>
-  {@render children()}
+  <div style:--layer-start={cardsStart}>{@render children()}</div>
 </main>
 
-<footer>
+<footer class="layer">
   <Text variant="caption" class="copyright">Copyright {new Date().getFullYear()} Isaac Shea</Text>
   <Text variant="caption">All projects were made using 100% ethically-sourced ideas.</Text>
 </footer>
@@ -126,6 +134,8 @@
   }
 
   footer {
+    /* After the three rows of major projects. */
+    --layer: 8;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -136,6 +146,13 @@
 
   footer :global(.copyright) {
     color: var(--og-color-dark);
+  }
+
+  @media (max-width: 479px) {
+    /* The cards are in one column here, so there are six rows. */
+    footer {
+      --layer: 11;
+    }
   }
 
   @media (max-width: 379px) {

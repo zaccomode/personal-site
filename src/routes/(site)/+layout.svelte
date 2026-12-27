@@ -4,7 +4,7 @@
   let { children }: LayoutProps = $props();
 </script>
 
-<div class="column">{@render children()}</div>
+<div class="column site">{@render children()}</div>
 
 <style>
   .column {

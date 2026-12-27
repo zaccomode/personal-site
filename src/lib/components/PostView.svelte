@@ -16,12 +16,12 @@
 
 <article>
   <header>
-    <h1 class="serif-title">{title}</h1>
-    <Text variant="caption">
+    <h1 class="serif-title layer" style="--layer: 1">{title}</h1>
+    <Text variant="caption" class="layer" style="--layer: 2">
       {NAME} · <time datetime={publishedOn}>{formatDate(publishedOn)}</time>
     </Text>
   </header>
-  <div class="prose">{@html html}</div>
+  <div class="prose" style="--layer-start: 3">{@html html}</div>
 </article>
 
 <style>

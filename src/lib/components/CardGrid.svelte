@@ -7,12 +7,12 @@
 
 {#if items.length}
   <ul>
-    {#each items as item (item.slug)}
-      <li>{@render card(item)}</li>
+    {#each items as item, i (item.slug)}
+      <li class="layer" style:--row={Math.floor(i / 2)} style:--index={i}>{@render card(item)}</li>
     {/each}
   </ul>
 {:else}
-  <Text>{empty}</Text>
+  <Text class="layer">{empty}</Text>
 {/if}
 
 <style>
@@ -25,6 +25,11 @@
     list-style: none;
   }
 
+  /* Cards side by side arrive together. */
+  li {
+    --layer: var(--row);
+  }
+
   li > :global(*) {
     height: 100%;
   }
@@ -32,6 +37,10 @@
   @media (max-width: 479px) {
     ul {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    li {
+      --layer: var(--index);
     }
   }
 </style>

@@ -21,6 +21,8 @@
 <article>
   {#if image.src}
     <img
+      class="layer"
+      style="--layer: 1"
       src={image.src}
       alt={project.imageAlt}
       width={image.width}
@@ -29,10 +31,10 @@
     />
   {/if}
   <header>
-    <h1 class="serif-title">{project.name}</h1>
-    <Text>{project.description || project.tagline}</Text>
+    <h1 class="serif-title layer" style="--layer: 2">{project.name}</h1>
+    <Text class="layer" style="--layer: 3">{project.description || project.tagline}</Text>
     {#if project.links.length}
-      <div class="links">
+      <div class="links layer" style="--layer: 4">
         {#each project.links as link, i (i)}
           <Button
             href={link.url}
@@ -46,7 +48,7 @@
     {/if}
   </header>
   {#if html}
-    <div class="prose">{@html html}</div>
+    <div class="prose" style="--layer-start: 5">{@html html}</div>
   {/if}
 </article>
 

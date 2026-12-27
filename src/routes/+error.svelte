@@ -10,14 +10,16 @@
   <meta name="robots" content="noindex" />
 </svelte:head>
 
-<main>
-  <h1 class="serif-title">{missing ? "Page not found" : "Something went wrong"}</h1>
-  <Text>
+<main class="site">
+  <h1 class="serif-title layer">{missing ? "Page not found" : "Something went wrong"}</h1>
+  <Text class="layer" style="--layer: 1">
     {missing
       ? "This page doesn't exist, or it has moved."
       : "The page couldn't be loaded. Try again in a moment."}
   </Text>
-  <div><Button appearance="prominent" href="/">Go to the home page</Button></div>
+  <div class="layer" style="--layer: 2">
+    <Button appearance="prominent" href="/">Go to the home page</Button>
+  </div>
 </main>
 
 <style>

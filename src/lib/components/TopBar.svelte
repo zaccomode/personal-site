@@ -20,7 +20,7 @@
   }
 </script>
 
-<nav aria-label="Page">
+<nav class="layer" aria-label="Page">
   <IconButton icon={ChevronLeft} label={backLabel} href={back} />
   <IconButton
     icon={copied ? Check : Share}
