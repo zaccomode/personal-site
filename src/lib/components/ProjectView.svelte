@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Globe } from "@lucide/svelte";
+  import IconBrandAndroid from "@tabler/icons-svelte-runes/icons/brand-android";
   import IconBrandApple from "@tabler/icons-svelte-runes/icons/brand-apple";
   import IconBrandGithub from "@tabler/icons-svelte-runes/icons/brand-github";
   import { Button, Text, squircle } from "oganesson-svelte";
@@ -14,7 +15,12 @@
 
   let { project, html }: Props = $props();
 
-  const icons = { web: Globe, apple: IconBrandApple, github: IconBrandGithub };
+  const icons = {
+    web: Globe,
+    apple: IconBrandApple,
+    android: IconBrandAndroid,
+    github: IconBrandGithub,
+  };
   const image = $derived(parseImageUrl(project.imageUrl));
 </script>
 

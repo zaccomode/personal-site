@@ -1,4 +1,4 @@
-export const LINK_ICONS = ["web", "apple", "github"] as const;
+export const LINK_ICONS = ["web", "apple", "android", "github"] as const;
 export type LinkIcon = (typeof LINK_ICONS)[number];
 
 export interface ProjectLink {

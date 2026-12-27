@@ -42,7 +42,7 @@ The old site is a Cloudflare Pages project, which keeps serving `www.isaacshea.c
 3. Run `npm run deploy`. The site is now at the Worker's `workers.dev` address, with no content.
 4. At [media.isaacshea.com/admin](https://media.isaacshea.com/admin), create a token that can upload to a bucket named `personal-site`.
 5. Import the content, giving the script that token as `CDN_TOKEN`: `npm run content:import`.
-6. Store the same token for the signed-in area: `npx cf workers secrets update CDN_TOKEN --worker personal-site`.
+6. Store the same token for the signed-in area: `npx cf workers secrets update CDN_TOKEN --worker personal-site --type secret_text --text "$CDN_TOKEN"`.
 7. In Cloudflare Zero Trust, add a self-hosted Access application for `www.isaacshea.com/admin` that allows only me. Put its audience tag in `ACCESS_AUD` in `cloudflare.config.ts`.
 8. Remove both domains from the Pages project, uncomment `domains` in `cloudflare.config.ts` and set `workersDev` to `false`, then deploy again.
 9. Submit `https://www.isaacshea.com/sitemap.xml` in Google Search Console.

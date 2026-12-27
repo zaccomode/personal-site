@@ -28,6 +28,7 @@
   const icons: { value: LinkIcon; label: string }[] = [
     { value: "web", label: "Website" },
     { value: "apple", label: "App Store" },
+    { value: "android", label: "Android" },
     { value: "github", label: "GitHub" },
   ];
 
