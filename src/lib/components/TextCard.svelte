@@ -1,28 +1,18 @@
 <script lang="ts">
   import { Text, squircle } from "oganesson-svelte";
+  import CardLift from "./CardLift.svelte";
 
   let { href, title, text }: { href: string; title: string; text: string } = $props();
 </script>
 
-<!-- The shadow sits outside the smooth corners, which would clip it. -->
-<div class="shadow">
+<CardLift>
   <a {href} {@attach squircle()}>
     <span class="serif-heading">{title}</span>
     <Text as="span" class="text">{text}</Text>
   </a>
-</div>
+</CardLift>
 
 <style>
-  .shadow {
-    border-radius: var(--card-radius);
-    transition: box-shadow var(--og-duration-hover-out) var(--og-ease-out);
-  }
-
-  .shadow:has(a:hover, a:focus-visible) {
-    box-shadow: var(--card-shadow);
-    transition-duration: 0ms;
-  }
-
   a {
     position: relative;
     display: flex;

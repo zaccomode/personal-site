@@ -5,6 +5,7 @@
   /* New York on Apple devices; Source Serif elsewhere, as New York can't be served as a web font. */
   --font-serif: ui-serif, "New York", "Source Serif 4 Variable", Georgia, serif;
   --card-radius: 12px;
+  --card-duration: 100ms;
   --card-shadow: 0 37px 37px 0 rgba(0, 0, 0, 0.09);
 }
 

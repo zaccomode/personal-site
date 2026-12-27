@@ -2,35 +2,27 @@
   import { Text, squircle } from "oganesson-svelte";
   import { parseImageUrl } from "#lib/image-url.ts";
   import type { ProjectSummary } from "#lib/types.ts";
+  import CardLift from "./CardLift.svelte";
 
   let { project }: { project: ProjectSummary } = $props();
 
   const image = $derived(parseImageUrl(project.imageUrl));
 </script>
 
-<!-- The shadow sits outside the smooth corners, which would clip it. -->
-<div class="shadow">
+<CardLift>
   <a href="/projects/{project.slug}" {@attach squircle()}>
     <!-- The link is named by the text below, so the image needs no description of its own. -->
     {#if image.src}<img src={image.src} alt="" width="900" height="500" />{/if}
     <span class={["overlay", !image.src && "always"]}>
-      <span class="serif-heading">{project.name}</span>
-      <Text as="span">{project.tagline}</Text>
+      <span class="text">
+        <span class="serif-heading">{project.name}</span>
+        <Text as="span">{project.tagline}</Text>
+      </span>
     </span>
   </a>
-</div>
+</CardLift>
 
 <style>
-  .shadow {
-    border-radius: var(--card-radius);
-    transition: box-shadow var(--og-duration-hover-out) var(--og-ease-out);
-  }
-
-  .shadow:has(a:hover, a:focus-visible) {
-    box-shadow: var(--card-shadow);
-    transition-duration: 0ms;
-  }
-
   a {
     position: relative;
     display: block;
@@ -51,24 +43,50 @@
   .overlay {
     position: absolute;
     inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
+    display: grid;
+    place-items: center;
     padding: 12px;
     background: rgba(0, 0, 0, 0.251);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
     text-align: center;
     opacity: 0;
-    transition: opacity var(--og-duration-hover-out) var(--og-ease-out);
+    transition: opacity var(--card-duration) ease-in-out;
   }
 
-  a:is(:hover, :focus-visible) .overlay,
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    scale: 0.95;
+    transition: scale var(--card-duration) ease-in-out;
+  }
+
+  a:focus-visible .overlay,
   .overlay.always {
     opacity: 1;
-    transition-duration: 0ms;
+  }
+
+  a:focus-visible .text,
+  .always .text {
+    scale: 1;
+  }
+
+  /* Touch screens go straight to the project, without a flash of the overlay. */
+  @media (hover: hover) {
+    a:hover .overlay {
+      opacity: 1;
+    }
+
+    a:hover .text {
+      scale: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text {
+      scale: 1;
+    }
   }
 
   a:focus-visible {
