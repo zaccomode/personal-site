@@ -1,37 +1,51 @@
 {
   "name": "personal-site",
+  "version": "2027.0.0",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "dev": "npm run db:migrate:local && vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "db:migrate:local": "node scripts/db.mjs migrate --local",
+    "db:migrate": "node scripts/db.mjs migrate",
+    "content:import:local": "node scripts/import-content.mjs --local",
+    "content:import": "node scripts/import-content.mjs",
+    "deploy": "npm run build && npm run db:migrate && cf deploy --prebuilt"
   },
   "dependencies": {
-    "@emotion/react": "11.11.1",
-    "@tabler/icons-react": "3.20.0",
-    "@valence-ui/core": "3.0.16",
-    "@valence-ui/utils": "3.0.12",
-    "framer-motion": "10.13.0",
-    "i18next": "23.2.11",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-i18next": "13.0.2",
-    "react-router-dom": "6.14.2"
+    "@fontsource-variable/source-serif-4": "^6.0.1",
+    "@lucide/svelte": "^1.96.0",
+    "@tabler/icons-svelte-runes": "^3.62.0",
+    "marked": "^18.4.4",
+    "oganesson-svelte": "^0.8.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^20.4.3",
-    "@types/react": "^18.2.15",
-    "@types/react-dom": "^18.2.7",
-    "@typescript-eslint/eslint-plugin": "^6.0.0",
-    "@typescript-eslint/parser": "^6.0.0",
-    "@vitejs/plugin-react": "^4.0.3",
-    "eslint": "^8.45.0",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.3",
-    "typescript": "^5.0.2",
-    "vite": "^4.4.5"
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@sveltejs/adapter-cloudflare": "^10.1.0",
+    "@sveltejs/enhanced-img": "^1.0.2",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^24.19.5",
+    "cf": "^1.4.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.17"
   }
 }

@@ -1,7 +1,12 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import adapter from "@sveltejs/adapter-cloudflare";
+import { enhancedImages } from "@sveltejs/enhanced-img";
+import { sveltekit } from "@sveltejs/kit/vite";
+import { defineConfig } from "vite";
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
-})
+  plugins: [enhancedImages(), sveltekit({ adapter: adapter({ inspectorPort: false }) })],
+  server: {
+    // Locally imported content points at the files in content/images.
+    fs: { allow: ["content"] },
+  },
+});

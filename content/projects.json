@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "betterfuel", "kind": "major", "name": "BetterFuel",
+    "tagline": "The fuel app you deserve: reliable prices, easy tracking and no ads.",
+    "description": "Most Australian fuel price tracking apps are slow, ugly, bloated, and full of ads. BetterFuel is my answer to this: a lightning-fast, reliable fuel price app with a strong focus on user experience.",
+    "image": "betterfuel.png", "imageAlt": "BetterFuel running on an iPhone, beside the words You Deserve a Better Fuel App.",
+    "links": [
+      { "label": "Download for iOS", "url": "https://apps.apple.com/au/app/betterfuel-australia/id6762110281", "icon": "apple" },
+      { "label": "Visit Website", "url": "https://betterfuel.isaacshea.com", "icon": "web" }
+    ]
+  },
+  {
+    "slug": "wolfram", "kind": "major", "name": "Wolfram",
+    "tagline": "A brilliantly simple workout tracker for iOS.",
+    "image": "wolfram.png", "imageAlt": "The Wolfram logo above a workout open on an iPhone.",
+    "links": [
+      { "label": "Download for iOS", "url": "https://apps.apple.com/au/app/wolfram-exercise-tracker/id6758097847", "icon": "apple" },
+      { "label": "Visit Website", "url": "https://wolfram.isaacshea.com", "icon": "web" }
+    ]
+  },
+  {
+    "slug": "threaditor", "kind": "major", "name": "Threaditor",
+    "tagline": "Draft and publish content to Threads, Bluesky and Mastodon from a single app.",
+    "image": "threaditor.png", "imageAlt": "The Threaditor logo beside a draft open on an iPhone.",
+    "links": [
+      { "label": "Download for iOS", "url": "https://apps.apple.com/au/app/threaditor-write-for-everyone/id6479604464", "icon": "apple" },
+      { "label": "Visit Website", "url": "https://threaditor.net", "icon": "web" }
+    ]
+  },
+  {
+    "slug": "filedrop", "kind": "major", "name": "Filedrop",
+    "tagline": "A simple app to make sharing between web, iOS and Android quicker and easier.",
+    "image": "filedrop.png", "imageAlt": "The Filedrop logo and parachute icon.",
+    "links": [{ "label": "Visit Website", "url": "https://filedrop.isaacshea.com", "icon": "web" }]
+  },
+  {
+    "slug": "realmix", "kind": "major", "name": "Realmix (retired)",
+    "tagline": "An app to build collaborative Spotify playlists with friends in real-time.",
+    "image": "realmix.png", "imageAlt": "The Realmix logo beside a shared playlist on two phones.",
+    "links": []
+  },
+  {
+    "slug": "valence", "kind": "major", "name": "Valence",
+    "tagline": "My personal design framework, used to make cross-platform apps like Threaditor and Filedrop.",
+    "image": "valence.png", "imageAlt": "The Valence logo.",
+    "links": [{ "label": "Visit Website", "url": "https://valence.isaacshea.com", "icon": "web" }]
+  },
+  {
+    "slug": "arborist", "kind": "minor", "name": "Arborist",
+    "tagline": "A Git worktree management app for macOS, written in SwiftUI.",
+    "links": [{ "label": "View on GitHub", "url": "https://github.com/zaccomode/Arborist", "icon": "github" }]
+  },
+  {
+    "slug": "beautiful-shadows-sketch", "kind": "minor", "name": "Beautiful Shadows Sketch Port",
+    "tagline": "Alex Widua's Beautiful Shadows plugin for Figma, ported to Sketch.",
+    "links": [{ "label": "View on GitHub", "url": "https://github.com/zaccomode/beautiful-shadows-sketch", "icon": "github" }]
+  },
+  {
+    "slug": "github-issues-mcp", "kind": "minor", "name": "GitHub Issues MCP",
+    "tagline": "A simple MCP server that allows AI agents to interact with your GitHub Issues, on your behalf or their own.",
+    "links": [{ "label": "View on GitHub", "url": "https://github.com/zaccomode/github-issues-mcp", "icon": "github" }]
+  },
+  {
+    "slug": "up-bank-mcp", "kind": "minor", "name": "Up Bank MCP",
+    "tagline": "A MCP server that allows AI agents to read and analyse your transactions for the Australian bank Up.",
+    "links": [{ "label": "View on GitHub", "url": "https://github.com/zaccomode/up-bank-mcp", "icon": "github" }]
+  }
+]
