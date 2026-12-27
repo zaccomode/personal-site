@@ -170,11 +170,12 @@ img {
 /*
  * Page entrance: each layer of a public page (a row, a paragraph) rises and
  * sharpens into place, just after the one above it. A layer's place in the
- * order is --layer, counted from its container's --layer-start.
+ * order is --layer, counted from its container's --layer-start. The timing is
+ * Oganesson's text motion, which is the same effect.
  */
 @media (prefers-reduced-motion: no-preference) {
   .site :is(.layer, .prose > *) {
-    animation: layer-in 100ms var(--og-ease-menu-in) backwards;
+    animation: layer-in var(--og-duration-text-in) var(--og-ease-text-in) backwards;
     animation-delay: calc((var(--layer-start, 0) + var(--layer, 0)) * 50ms);
   }
 }
