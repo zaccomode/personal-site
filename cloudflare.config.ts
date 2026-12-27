@@ -17,7 +17,9 @@ const config = defineConfig({
       // The Cloudflare Access application in front of /admin. While ACCESS_AUD
       // is empty, /admin refuses every request.
       ACCESS_TEAM_DOMAIN: bindings.text<string>("zaccomode.cloudflareaccess.com"),
-      ACCESS_AUD: bindings.text<string>(""),
+      ACCESS_AUD: bindings.text<string>(
+        "fb6edd70d0e18a91d299c3c45e538b337e8016013ccb34821d6fb4698aa33615",
+      ),
       // Where the signed-in area stores images: the cdn project's API.
       CDN_API: bindings.text<string>("https://media.isaacshea.com/api"),
       CDN_BUCKET: bindings.text<string>("personal-site"),
