@@ -1,0 +1,167 @@
+@import "@fontsource-variable/source-serif-4/standard.css";
+@import "@fontsource-variable/source-serif-4/standard-italic.css";
+
+:root {
+  /* New York on Apple devices; Source Serif elsewhere, as New York can't be served as a web font. */
+  --font-serif: ui-serif, "New York", "Source Serif 4 Variable", Georgia, serif;
+  --card-radius: 12px;
+  --card-shadow: 0 37px 37px 0 rgba(0, 0, 0, 0.09);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--og-bg-1);
+  color: var(--og-color-dark);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--og-font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* A heading in the site's serif: page titles (28px) and card titles (18px). */
+.serif-title,
+.serif-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.serif-title {
+  font-size: 28px;
+  line-height: 34px;
+  overflow-wrap: anywhere;
+}
+
+.serif-heading {
+  font-size: 18px;
+  line-height: 21px;
+}
+
+/* Text rendered from Markdown. */
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose > * {
+  margin: 0;
+}
+
+.prose > * + * {
+  margin-top: 18px;
+}
+
+.prose :is(h2, h3, h4) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.prose h2 {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.prose :is(h3, h4) {
+  font-size: 18px;
+  line-height: 21px;
+}
+
+.prose > * + :is(h2, h3, h4) {
+  margin-top: 28px;
+}
+
+.prose > :is(h2, h3, h4) + * {
+  margin-top: 8px;
+}
+
+.prose a {
+  color: inherit;
+  text-decoration-color: var(--og-color-dark-secondary);
+  text-underline-offset: 2px;
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 20px;
+}
+
+.prose li + li {
+  margin-top: 8px;
+}
+
+.prose blockquote {
+  padding-left: 12px;
+  border-left: 1px solid var(--og-color-dark);
+  color: var(--og-color-dark-secondary);
+}
+
+.prose blockquote > * {
+  margin: 0;
+}
+
+.prose blockquote > * + * {
+  margin-top: 18px;
+}
+
+.prose figure > img {
+  width: auto;
+  margin: 0 auto;
+  border-radius: var(--card-radius);
+}
+
+.prose figcaption {
+  margin-top: 8px;
+  color: var(--og-color-dark-secondary);
+  font-size: 12px;
+  line-height: 15px;
+  text-align: center;
+}
+
+.prose code {
+  font-family: var(--og-font-mono);
+  font-size: 0.9em;
+}
+
+.prose pre {
+  padding: 12px;
+  overflow-x: auto;
+  border-radius: var(--card-radius);
+  background: var(--og-bg-acrylic);
+  overflow-wrap: normal;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--og-color-dark-thick-glass);
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--og-color-dark-thick-glass);
+  text-align: left;
+}
