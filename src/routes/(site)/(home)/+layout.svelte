@@ -108,14 +108,14 @@
   nav {
     display: flex;
     gap: 8px;
-    border-bottom: 1px solid rgba(33, 37, 43, 0.2);
+    border-bottom: 1px solid color-mix(in srgb, var(--og-color-fg) 20%, transparent);
   }
 
   nav a {
     margin-bottom: -1px;
     padding: 4px 4px 3px;
     border-bottom: 1px solid transparent;
-    color: var(--og-color-dark-secondary);
+    color: var(--og-color-fg-secondary);
     font-family: var(--font-serif);
     font-size: 18px;
     font-style: italic;
@@ -125,12 +125,12 @@
   }
 
   nav a:is(:hover, [aria-current]) {
-    color: var(--og-color-dark);
+    color: var(--og-color-fg);
     transition-duration: 0ms;
   }
 
   nav a[aria-current] {
-    border-color: var(--og-color-dark);
+    border-color: var(--og-color-fg);
   }
 
   footer {
@@ -145,7 +145,7 @@
   }
 
   footer :global(.copyright) {
-    color: var(--og-color-dark);
+    color: var(--og-color-fg);
   }
 
   @media (max-width: 479px) {

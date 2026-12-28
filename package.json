@@ -26,7 +26,7 @@
     "@lucide/svelte": "^1.96.0",
     "@tabler/icons-svelte-runes": "^3.62.0",
     "marked": "^18.4.4",
-    "oganesson-svelte": "^0.8.4",
+    "oganesson-svelte": "^0.9.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

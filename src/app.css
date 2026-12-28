@@ -9,6 +9,13 @@
   --card-shadow: 0 37px 37px 0 rgba(0, 0, 0, 0.09);
 }
 
+/* A shadow needs to be stronger to show on the dark page. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card-shadow: 0 37px 37px 0 rgba(0, 0, 0, 0.35);
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -17,7 +24,7 @@
 
 html {
   background: var(--og-bg-1);
-  color: var(--og-color-dark);
+  color: var(--og-color-fg);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -93,7 +100,7 @@ img {
 
 .prose a {
   color: inherit;
-  text-decoration-color: var(--og-color-dark-secondary);
+  text-decoration-color: var(--og-color-fg-secondary);
   text-underline-offset: 2px;
 }
 
@@ -111,8 +118,8 @@ img {
 
 .prose blockquote {
   padding-left: 12px;
-  border-left: 1px solid var(--og-color-dark);
-  color: var(--og-color-dark-secondary);
+  border-left: 1px solid var(--og-color-fg);
+  color: var(--og-color-fg-secondary);
 }
 
 .prose blockquote > * {
@@ -131,7 +138,7 @@ img {
 
 .prose figcaption {
   margin-top: 8px;
-  color: var(--og-color-dark-secondary);
+  color: var(--og-color-fg-secondary);
   font-size: 12px;
   line-height: 15px;
   text-align: center;
@@ -152,7 +159,7 @@ img {
 
 .prose hr {
   border: 0;
-  border-top: 1px solid var(--og-color-dark-thick-glass);
+  border-top: 1px solid var(--og-color-fg-thick-glass);
 }
 
 .prose table {
@@ -163,7 +170,7 @@ img {
 
 .prose :is(th, td) {
   padding: 6px 12px 6px 0;
-  border-bottom: 1px solid var(--og-color-dark-thick-glass);
+  border-bottom: 1px solid var(--og-color-fg-thick-glass);
   text-align: left;
 }
 
