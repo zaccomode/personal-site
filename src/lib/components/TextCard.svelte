@@ -22,7 +22,8 @@
     padding: 12px;
     border-radius: var(--card-radius);
     background: var(--og-bg-acrylic);
-    box-shadow: var(--og-acrylic-highlight);
+    /* White in light mode, and nothing in dark mode, like other flat surfaces. */
+    box-shadow: inset 0 1px 6px 0 var(--og-elevated-highlight);
     color: inherit;
     text-decoration: none;
   }
@@ -43,7 +44,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    border: 1px solid var(--og-color-dark-secondary);
+    border: 1px solid var(--og-color-fg-secondary);
     border-radius: inherit;
   }
 </style>
